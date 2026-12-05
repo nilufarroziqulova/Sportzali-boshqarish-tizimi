@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sport Zalini Boshqarish Tizimi — Ro'ziqulova Nilufar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --navy: #0F172A;
+      --primary: #EA580C;
+      --amber: #D97706;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --ok-bg: #DCFCE7;
+      --ok-fg: #15803D;
+      --warn-bg: #FEF3C7;
+      --warn-fg: #B45309;
+      --danger-bg: #FEE2E2;
+      --danger-fg: #B91C1C;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0F172A 0%, #9A3412 55%, #EA580C 100%);
+      color: #fff; padding: 22px 28px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-icon {
+      width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px); display: grid; place-items: center; font-size: 1.45rem;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .brand h1 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: #E2E8F0; }
+    .user-pill {
+      display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2); padding: 8px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 500;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 8px #4ADE80; }
+
+    .container { max-width: 1240px; margin: 24px auto 48px; padding: 0 20px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .kpi:hover { transform: translateY(-2px); box-shadow: 0 10px 26px -4px rgba(15,23,42,0.1); }
+    .kpi-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.7rem; font-weight: 800; color: var(--navy); margin-top: 4px; }
+    .kpi-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; background: #FFF7ED; }
+
+    .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .card-head h2 { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+    .field-group { display: flex; flex-direction: column; gap: 10px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px;
+      font-size: 0.92rem; background: #F8FAFC; color: var(--text); outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(234,88,12,0.12); }
+    label.check { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--muted); cursor: pointer; }
+    label.check input { width: auto; }
+
+    button { padding: 10px 16px; border: none; border-radius: 9px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--amber)); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 7px; }
+    .btn-ghost { background: #F1F5F9; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: #E2E8F0; }
+
+    .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .search-box { max-width: 240px; padding: 7px 12px; font-size: 0.86rem; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab { padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: #F1F5F9; color: var(--muted); border: none; cursor: pointer; }
+    .tab.active { background: var(--navy); color: #fff; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th {
+      background: #F8FAFC; color: var(--muted); font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em; text-align: left;
+      padding: 11px 12px; border-bottom: 2px solid var(--border);
+    }
+    td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:hover td { background: #F8FAFC; }
+
+    .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .b-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .b-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .b-danger { background: var(--danger-bg); color: var(--danger-fg); }
+
+    #toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--navy); color: #fff;
+      padding: 12px 18px; border-radius: 10px; font-size: 0.9rem; font-weight: 500;
+      box-shadow: 0 10px 30px rgba(15,23,42,0.25); opacity: 0; pointer-events: none;
+      transform: translateY(10px); transition: all 0.22s ease; z-index: 100;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🏋️</div>
+        <div>
+          <h1>Sport Zalini Boshqarish Tizimi</h1>
+          <p>Mijozlar, abonementlar, trenerlar, mashg'ulotlar va to'lovlar nazorati</p>
+        </div>
+      </div>
+      <div class="user-pill">
+        <span class="dot"></span>
+        <span>Ro'ziqulova Nilufar • 233-guruh</span>
+        <button class="btn-sm btn-ghost" style="margin-left:6px;background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.25)" onclick="resetDemo()">Demo tiklash</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpis">
+      <div class="kpi">
+        <div><div class="kpi-label">Jami mijozlar</div><div class="kpi-val" id="kpi-clients">0</div></div>
+        <div class="kpi-ico">🧑</div>
+      </div>
+      <div class="kpi">
+        <div><div class="kpi-label">Faol abonement</div><div class="kpi-val" id="kpi-active">0</div></div>
+        <div class="kpi-ico">🪪</div>
+      </div>
+      <div class="kpi">
+        <div><div class="kpi-label">Trenerlar</div><div class="kpi-val" id="kpi-trainers">0</div></div>
+        <div class="kpi-ico">🥇</div>
+      </div>
+      <div class="kpi">
+        <div><div class="kpi-label">Umumiy to'lov</div><div class="kpi-val" id="kpi-rev">0</div></div>
+        <div class="kpi-ico">💳</div>
+      </div>
+    </section>
+
+    <section class="forms-grid">
+      <div class="card">
+        <div class="card-head"><h2>🪪 Mijoz va abonement qo'shish</h2></div>
+        <div class="field-group">
+          <input id="c-name" placeholder="Mijoz F.I.Sh." />
+          <input id="c-phone" placeholder="Telefon (+998 90 ...)" />
+          <div class="row-2">
+            <select id="c-plan">
+              <option value="Standart|300000">Standart (300 000/oy)</option>
+              <option value="VIP|450000">VIP (450 000/oy)</option>
+              <option value="Kunduzgi|220000">Kunduzgi (220 000/oy)</option>
+            </select>
+            <input id="c-months" type="number" min="1" max="12" value="1" placeholder="Oylar (1-12)" />
+          </div>
+          <label class="check"><input type="checkbox" id="c-pt" /> Shaxsiy trener bilan (+150 000 so'm/oy)</label>
+          <button class="btn-primary" onclick="addClient()">Abonement rasmiylashtirish</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>🥇 Trener va mashg'ulot qo'shish</h2></div>
+        <div class="field-group">
+          <input id="t-name" placeholder="Trener F.I.Sh." />
+          <div class="row-2">
+            <input id="t-spec" placeholder="Yo'nalish (Fitnes, Krossfit...)" />
+            <input id="t-time" placeholder="Vaqt (masalan: 18:00)" value="18:00" />
+          </div>
+          <input id="s-title" placeholder="Mashg'ulot nomi (masalan: Kardio + Kuch)" />
+          <button class="btn-primary" onclick="addTrainerSession()">Trener va mashg'ulot qo'shish</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:22px;">
+      <div class="card-head">
+        <h2>👥 Mijozlar, abonementlar va to'lovlar</h2>
+        <div class="toolbar">
+          <input class="search-box" id="cl-search" placeholder="Mijoz yoki tarif qidirish..." oninput="render()" />
+          <div class="tabs">
+            <button class="tab active" onclick="setFilter('all', this)">Barchasi</button>
+            <button class="tab" onclick="setFilter('active', this)">Faol</button>
+            <button class="tab" onclick="setFilter('expired', this)">Muddati tugagan</button>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Mijoz</th><th>Telefon</th><th>Tarif</th><th>Tugash sanasi</th><th>To'lov</th><th>Holat</th></tr></thead>
+          <tbody id="tbl-clients"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>📅 Trenerlar va mashg'ulotlar jadvali (maks. 12 joy)</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Mashg'ulot</th><th>Trener</th><th>Yo'nalish</th><th>Vaqt</th><th>Band joylar</th><th>Amal</th></tr></thead>
+          <tbody id="tbl-sessions"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "sportzal_nilufar_v1";
+    const TODAY = new Date().toISOString().slice(0, 10);
+    let clientFilter = "all";
+
+    const DEFAULT_DATA = {
+      clients: [
+        { id: 1, name: "Ro'ziqulova Nilufar", phone: "+998 90 777 11 22", plan: "VIP (3 oy)", end: "2027-03-05", paid: 1350000 },
+        { id: 2, name: "Sobirov Javohir", phone: "+998 91 888 33 44", plan: "Standart (1 oy)", end: "2027-01-05", paid: 450000 },
+        { id: 3, name: "Tursunova Mohira", phone: "+998 93 999 55 66", plan: "Kunduzgi (1 oy)", end: "2026-11-15", paid: 220000 }
+      ],
+      sessions: [
+        { id: 1, title: "Kuch va chidamlilik", trainer: "Alimov Timur", spec: "Fitnes", time: "09:00", booked: 6 },
+        { id: 2, title: "Ayollar Pilates & Yoga", trainer: "Karimova Zarina", spec: "Yoga / Pilates", time: "17:30", booked: 9 }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || structuredClone(DEFAULT_DATA);
+
+    function notify(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+    }
+
+    function resetDemo() {
+      state = structuredClone(DEFAULT_DATA);
+      save();
+      notify("Demo ma'lumotlar tiklandi!");
+    }
+
+    function addClient() {
+      const name = document.getElementById("c-name").value.trim();
+      const phone = document.getElementById("c-phone").value.trim() || "—";
+      const [planName, rateStr] = document.getElementById("c-plan").value.split("|");
+      const months = Math.min(12, Math.max(1, parseInt(document.getElementById("c-months").value, 10) || 1));
+      const pt = document.getElementById("c-pt").checked;
+      if (!name) return notify("Mijoz F.I.Sh. ni kiriting!");
+      const paid = months * (parseFloat(rateStr) + (pt ? 150000 : 0));
+      const d = new Date();
+      d.setMonth(d.getMonth() + months);
+      const end = d.toISOString().slice(0, 10);
+      state.clients.unshift({ id: Date.now(), name, phone, plan: `${planName} (${months} oy${pt ? " + Trener" : ""})`, end, paid });
+      document.getElementById("c-name").value = "";
+      document.getElementById("c-phone").value = "";
+      save();
+      notify(`${name} abonementi rasmiylashtirildi!`);
+    }
+
+    function addTrainerSession() {
+      const trainer = document.getElementById("t-name").value.trim();
+      const spec = document.getElementById("t-spec").value.trim() || "Fitnes";
+      const time = document.getElementById("t-time").value.trim() || "18:00";
+      const title = document.getElementById("s-title").value.trim() || "Umumiy mashg'ulot";
+      if (!trainer) return notify("Trener ismini kiriting!");
+      state.sessions.unshift({ id: Date.now(), title, trainer, spec, time, booked: 1 });
+      document.getElementById("t-name").value = "";
+      document.getElementById("s-title").value = "";
+      save();
+      notify("Trener va mashg'ulot qo'shildi!");
+    }
+
+    function bookSession(id) {
+      const s = state.sessions.find(x => x.id === id);
+      if (!s) return;
+      if (s.booked >= 12) return notify("Bu mashg'ulotda bo'sh joy qolmagan (maks. 12)!");
+      s.booked += 1;
+      save();
+      notify(`"${s.title}" mashg'ulotiga joy band qilindi!`);
+    }
+
+    function setFilter(f, btn) {
+      clientFilter = f;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function render() {
+      document.getElementById("kpi-clients").textContent = state.clients.length;
+      document.getElementById("kpi-active").textContent = state.clients.filter(c => c.end >= TODAY).length;
+      document.getElementById("kpi-trainers").textContent = new Set(state.sessions.map(s => s.trainer)).size;
+      const rev = state.clients.reduce((s, c) => s + c.paid, 0);
+      document.getElementById("kpi-rev").textContent = rev.toLocaleString("uz-UZ") + " so'm";
+
+      const q = document.getElementById("cl-search").value.trim().toLowerCase();
+      const filtered = state.clients.filter(c => {
+        const active = c.end >= TODAY;
+        if (clientFilter === "active" && !active) return false;
+        if (clientFilter === "expired" && active) return false;
+        return c.name.toLowerCase().includes(q) || c.plan.toLowerCase().includes(q);
+      });
+
+      document.getElementById("tbl-clients").innerHTML = filtered.map((c, i) => {
+        const active = c.end >= TODAY;
+        const badge = active ? `<span class="badge b-ok">Faol</span>` : `<span class="badge b-danger">Muddati tugagan</span>`;
+        return `<tr><td>${i + 1}</td><td><strong>${c.name}</strong></td><td>${c.phone}</td><td>${c.plan}</td><td>${c.end}</td><td>${c.paid.toLocaleString("uz-UZ")} so'm</td><td>${badge}</td></tr>`;
+      }).join("");
+
+      document.getElementById("tbl-sessions").innerHTML = state.sessions.map((s, i) => {
+        const full = s.booked >= 12;
+        return `<tr><td>${i + 1}</td><td><strong>${s.title}</strong></td><td>${s.trainer}</td><td>${s.spec}</td><td>${s.time}</td><td>${s.booked} / 12</td><td>${full ? '<span class="badge b-danger">To‘lgan</span>' : `<button class="btn-sm btn-ghost" onclick="bookSession(${s.id})">Joy band qilish</button>`}</td></tr>`;
+      }).join("");
+    }
+    render();
+  </script>
+</body>
+</html>
